@@ -51,3 +51,29 @@ void compute_hofstadter_q_sequence() {
     }
     (void)q[static_cast<std::size_t>(n)];
 }
+
+void compute_line_slope_intercept() {
+    long long x1 = 1, y1 = 3, x2 = 4, y2 = 12;
+    long long rise = y2 - y1;
+    long long run = x2 - x1;
+    long long slope_milli = run != 0 ? rise * 1000 / run : 0;
+    long long intercept_milli = y1 * 1000 - slope_milli * x1;
+    long long y_at_ten = slope_milli * 10 + intercept_milli;
+    long long result = slope_milli + intercept_milli + y_at_ten;
+    (void)result;
+}
+
+void sum_rows_and_columns() {
+    std::vector<std::vector<int>> m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {2, 2, 2}};
+    std::vector<int> row_sums, col_sums(3, 0);
+    for (const auto& row : m) {
+        int s = 0;
+        for (std::size_t c = 0; c < row.size(); ++c) { s += row[c]; col_sums[c] += row[c]; }
+        row_sums.push_back(s);
+    }
+    int max_row = 0, max_col = 0;
+    for (int s : row_sums) if (s > max_row) max_row = s;
+    for (int s : col_sums) if (s > max_col) max_col = s;
+    int result = max_row * 100 + max_col;
+    (void)result;
+}

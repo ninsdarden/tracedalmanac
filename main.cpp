@@ -10,6 +10,8 @@ int main() {
     count_pairs_with_difference();
     apply_exponential_smoothing();
     compute_hofstadter_q_sequence();
+    compute_line_slope_intercept();
+    sum_rows_and_columns();
     misty_marble();
     placid_orbit();
     calm_quartz();
