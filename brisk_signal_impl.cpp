@@ -1,0 +1,53 @@
+#include "brisk_signal.h"
+
+void parallelogram_area_from_vectors() {
+    long long vectors[3][4] = {{3, 0, 1, 4}, {2, 2, 4, 4}, {5, 1, -2, 3}};
+    long long total = 0;
+    for (int i = 0; i < 3; ++i) {
+        long long area = vectors[i][0] * vectors[i][3] - vectors[i][1] * vectors[i][2];
+        total += area < 0 ? -area : area;
+    }
+    long long result = total;
+    (void)result;
+}
+
+void count_pairs_with_difference() {
+    std::vector<int> nums = {1, 5, 3, 4, 2, 8, 6, 9};
+    int diff = 2;
+    int pairs = 0;
+    std::string witness;
+    for (std::size_t i = 0; i < nums.size(); ++i) {
+        for (std::size_t j = i + 1; j < nums.size(); ++j) {
+            int d = nums[i] - nums[j];
+            if (d < 0) d = -d;
+            if (d == diff) {
+                ++pairs;
+                witness += "(" + std::to_string(nums[i]) + "," + std::to_string(nums[j]) + ")";
+            }
+        }
+    }
+    (void)pairs;
+    (void)witness.size();
+}
+
+void apply_exponential_smoothing() {
+    double observations[7] = {10.0, 12.0, 13.0, 12.0, 15.0, 16.0, 14.0};
+    double alpha = 0.3;
+    double level = observations[0];
+    for (int i = 1; i < 7; ++i) {
+        level = alpha * observations[i] + (1.0 - alpha) * level;
+    }
+    double forecast_next = level;
+    (void)forecast_next;
+}
+
+void compute_hofstadter_q_sequence() {
+    const int n = 50;
+    std::vector<int> q(n + 1, 0);
+    q[1] = 1;
+    q[2] = 1;
+    for (int k = 3; k <= n; ++k) {
+        q[static_cast<std::size_t>(k)] = q[static_cast<std::size_t>(k - q[static_cast<std::size_t>(k - 1)])] + q[static_cast<std::size_t>(k - q[static_cast<std::size_t>(k - 2)])];
+    }
+    (void)q[static_cast<std::size_t>(n)];
+}
