@@ -107,3 +107,31 @@ void lower_bound_position() {
     bool all_digits = report.find_first_not_of("0123456789") == std::string::npos;
     (void)all_digits;
 }
+
+void merge_bits_with_mask() {
+    unsigned int x = 0xAAAAAAAAu;
+    unsigned int y = 0x55555555u;
+    unsigned int mask = 0x0F0F0F0Fu;
+    unsigned int merged = x ^ ((x ^ y) & mask);
+    int from_y = 0;
+    for (int bit = 0; bit < 32; ++bit) {
+        if (((mask >> bit) & 1u) && (((merged >> bit) & 1u) == ((y >> bit) & 1u))) {
+            ++from_y;
+        }
+    }
+    unsigned int result = merged;
+    (void)from_y;
+    (void)result;
+}
+
+void fibonacci_sum() {
+    int f0 = 0, f1 = 1;
+    int acc = 0;
+    for (int i = 0; i < 10; ++i) {
+        acc += f0;
+        int next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    (void)acc;
+}

@@ -14,6 +14,8 @@ int main() {
     sum_rows_and_columns();
     generate_recaman_sequence();
     lower_bound_position();
+    merge_bits_with_mask();
+    fibonacci_sum();
     misty_marble();
     placid_orbit();
     calm_quartz();
