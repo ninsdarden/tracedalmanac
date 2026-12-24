@@ -7,3 +7,5 @@ void apply_exponential_smoothing();
 void compute_hofstadter_q_sequence();
 void compute_line_slope_intercept();
 void sum_rows_and_columns();
+void generate_recaman_sequence();
+void lower_bound_position();
