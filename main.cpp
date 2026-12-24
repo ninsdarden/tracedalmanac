@@ -16,6 +16,8 @@ int main() {
     lower_bound_position();
     merge_bits_with_mask();
     fibonacci_sum();
+    check_array_sorted_flags();
+    sum_digit_powers_armstrong_range();
     misty_marble();
     placid_orbit();
     calm_quartz();

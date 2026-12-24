@@ -11,3 +11,5 @@ void generate_recaman_sequence();
 void lower_bound_position();
 void merge_bits_with_mask();
 void fibonacci_sum();
+void check_array_sorted_flags();
+void sum_digit_powers_armstrong_range();

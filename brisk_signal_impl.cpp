@@ -135,3 +135,31 @@ void fibonacci_sum() {
     }
     (void)acc;
 }
+
+void check_array_sorted_flags() {
+    std::vector<std::vector<int>> cases = {{1, 2, 2, 3}, {5, 4, 3}, {9, 7, 7, 2}, {4, 1, 5}};
+    int ascending = 0, descending = 0, unsorted = 0;
+    for (const auto& c : cases) {
+        bool asc = true, desc = true;
+        for (std::size_t i = 1; i < c.size(); ++i) {
+            if (c[i] < c[i - 1]) asc = false;
+            if (c[i] > c[i - 1]) desc = false;
+        }
+        if (asc) ++ascending;
+        if (desc) ++descending;
+        if (!asc && !desc) ++unsorted;
+    }
+    (void)ascending;
+    (void)descending;
+    (void)unsorted;
+}
+
+void sum_digit_powers_armstrong_range() {
+    long long total = 0;
+    for (int n = 100; n <= 999; ++n) {
+        int s = 0;
+        for (int t = n; t > 0; t /= 10) { int d = t % 10; s += d * d * d; }
+        if (s == n) total += n;
+    }
+    (void)total;
+}
