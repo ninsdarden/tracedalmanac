@@ -7,11 +7,9 @@ extern "C" void calm_quartz();
 
 int main() {
     parallelogram_area_from_vectors();
-    count_pairs_with_difference();
     apply_exponential_smoothing();
     compute_hofstadter_q_sequence();
     compute_line_slope_intercept();
-    sum_rows_and_columns();
     generate_recaman_sequence();
     lower_bound_position();
     merge_bits_with_mask();

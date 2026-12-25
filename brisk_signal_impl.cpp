@@ -11,25 +11,6 @@ void parallelogram_area_from_vectors() {
     (void)result;
 }
 
-void count_pairs_with_difference() {
-    std::vector<int> nums = {1, 5, 3, 4, 2, 8, 6, 9};
-    int diff = 2;
-    int pairs = 0;
-    std::string witness;
-    for (std::size_t i = 0; i < nums.size(); ++i) {
-        for (std::size_t j = i + 1; j < nums.size(); ++j) {
-            int d = nums[i] - nums[j];
-            if (d < 0) d = -d;
-            if (d == diff) {
-                ++pairs;
-                witness += "(" + std::to_string(nums[i]) + "," + std::to_string(nums[j]) + ")";
-            }
-        }
-    }
-    (void)pairs;
-    (void)witness.size();
-}
-
 void apply_exponential_smoothing() {
     double observations[7] = {10.0, 12.0, 13.0, 12.0, 15.0, 16.0, 14.0};
     double alpha = 0.3;
@@ -60,21 +41,6 @@ void compute_line_slope_intercept() {
     long long intercept_milli = y1 * 1000 - slope_milli * x1;
     long long y_at_ten = slope_milli * 10 + intercept_milli;
     long long result = slope_milli + intercept_milli + y_at_ten;
-    (void)result;
-}
-
-void sum_rows_and_columns() {
-    std::vector<std::vector<int>> m = {{1, 2, 3}, {4, 5, 6}, {7, 8, 9}, {2, 2, 2}};
-    std::vector<int> row_sums, col_sums(3, 0);
-    for (const auto& row : m) {
-        int s = 0;
-        for (std::size_t c = 0; c < row.size(); ++c) { s += row[c]; col_sums[c] += row[c]; }
-        row_sums.push_back(s);
-    }
-    int max_row = 0, max_col = 0;
-    for (int s : row_sums) if (s > max_row) max_row = s;
-    for (int s : col_sums) if (s > max_col) max_col = s;
-    int result = max_row * 100 + max_col;
     (void)result;
 }
 
