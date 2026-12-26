@@ -16,6 +16,8 @@ int main() {
     fibonacci_sum();
     check_array_sorted_flags();
     sum_digit_powers_armstrong_range();
+    count_pairs_with_difference();
+    sum_rows_and_columns();
     misty_marble();
     placid_orbit();
     calm_quartz();
