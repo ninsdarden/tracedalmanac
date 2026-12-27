@@ -11,7 +11,5 @@ void merge_bits_with_mask();
 void fibonacci_sum();
 void check_array_sorted_flags();
 void sum_digit_powers_armstrong_range();
-void count_pairs_with_difference();
-void sum_rows_and_columns();
 void find_common_characters_across_words();
 void bottom_up_merge_sort();
