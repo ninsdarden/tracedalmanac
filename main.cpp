@@ -18,6 +18,8 @@ int main() {
     sum_digit_powers_armstrong_range();
     count_pairs_with_difference();
     sum_rows_and_columns();
+    find_common_characters_across_words();
+    bottom_up_merge_sort();
     misty_marble();
     placid_orbit();
     calm_quartz();

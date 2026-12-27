@@ -163,3 +163,38 @@ void sum_rows_and_columns() {
     int result = max_row * 100 + max_col;
     (void)result;
 }
+
+void find_common_characters_across_words() {
+    std::vector<std::string> words = {"bella", "label", "roller"};
+    int common[26];
+    for (int k = 0; k < 26; ++k) common[k] = 1000;
+    for (const auto& w : words) {
+        int freq[26] = {0};
+        for (char c : w) if (c >= 'a' && c <= 'z') ++freq[c - 'a'];
+        for (int k = 0; k < 26; ++k) if (freq[k] < common[k]) common[k] = freq[k];
+    }
+    std::string result;
+    for (int k = 0; k < 26; ++k)
+        for (int c = 0; c < common[k]; ++c) result.push_back(static_cast<char>('a' + k));
+    (void)result;
+}
+
+void bottom_up_merge_sort() {
+    std::vector<int> a = {20, 3, 14, 8, 27, 1, 19, 11, 6, 24};
+    const std::size_t n = a.size();
+    std::vector<int> b(n);
+    for (std::size_t width = 1; width < n; width *= 2) {
+        for (std::size_t left = 0; left < n; left += 2 * width) {
+            std::size_t mid = left + width < n ? left + width : n;
+            std::size_t right = left + 2 * width < n ? left + 2 * width : n;
+            std::size_t i = left, j = mid;
+            for (std::size_t k = left; k < right; ++k) {
+                if (i < mid && (j >= right || a[i] <= a[j])) b[k] = a[i++];
+                else b[k] = a[j++];
+            }
+        }
+        a.swap(b);
+    }
+    bool ok = a.front() <= a.back();
+    (void)ok;
+}
