@@ -15,3 +15,5 @@ void find_common_characters_across_words();
 void bottom_up_merge_sort();
 void count_pairs_with_difference();
 void sum_rows_and_columns();
+void solve_extended_euclid();
+void detect_emirp_number();

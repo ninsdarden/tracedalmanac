@@ -20,6 +20,8 @@ int main() {
     bottom_up_merge_sort();
     count_pairs_with_difference();
     sum_rows_and_columns();
+    solve_extended_euclid();
+    detect_emirp_number();
     misty_marble();
     placid_orbit();
     calm_quartz();

@@ -198,3 +198,31 @@ void sum_rows_and_columns() {
     int result = max_row * 100 + max_col;
     (void)result;
 }
+
+void solve_extended_euclid() {
+    long long a = 240, b = 46;
+    long long old_r = a, r = b;
+    long long old_s = 1, s = 0;
+    long long old_t = 0, t = 1;
+    while (r != 0) {
+        long long quotient = old_r / r;
+        long long tmp = old_r - quotient * r; old_r = r; r = tmp;
+        tmp = old_s - quotient * s; old_s = s; s = tmp;
+        tmp = old_t - quotient * t; old_t = t; t = tmp;
+    }
+    bool bezout = (a * old_s + b * old_t == old_r);
+    (void)bezout;
+}
+
+void detect_emirp_number() {
+    auto prime = [](int x) {
+        if (x < 2) return false;
+        for (int d = 2; d * d <= x; ++d) if (x % d == 0) return false;
+        return true;
+    };
+    int n = 13;
+    int rev = 0;
+    for (int t = n; t > 0; t /= 10) rev = rev * 10 + t % 10;
+    bool emirp = prime(n) && prime(rev) && rev != n;
+    (void)emirp;
+}
