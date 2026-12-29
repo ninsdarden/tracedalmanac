@@ -22,6 +22,8 @@ int main() {
     sum_rows_and_columns();
     solve_extended_euclid();
     detect_emirp_number();
+    check_hankel_matrix();
+    compute_catalan_number();
     misty_marble();
     placid_orbit();
     calm_quartz();

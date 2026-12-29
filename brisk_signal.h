@@ -17,3 +17,5 @@ void count_pairs_with_difference();
 void sum_rows_and_columns();
 void solve_extended_euclid();
 void detect_emirp_number();
+void check_hankel_matrix();
+void compute_catalan_number();

@@ -226,3 +226,28 @@ void detect_emirp_number() {
     bool emirp = prime(n) && prime(rev) && rev != n;
     (void)emirp;
 }
+
+void check_hankel_matrix() {
+    int m[3][4] = {{1, 2, 3, 4}, {2, 3, 4, 5}, {3, 4, 5, 7}};
+    int mismatches = 0;
+    for (int r = 0; r < 3; ++r)
+        for (int c = 0; c < 4; ++c) {
+            int anti_index = r + c;
+            int first = anti_index < 4 ? m[0][anti_index] : m[anti_index - 3][3];
+            if (m[r][c] != first) mismatches++;
+        }
+    int result = mismatches;
+    (void)result;
+}
+
+void compute_catalan_number() {
+    int n = 15;
+    std::vector<long long> catalan(static_cast<std::size_t>(n) + 1, 0);
+    catalan[0] = 1;
+    for (int i = 1; i <= n; ++i) {
+        for (int j = 0; j < i; ++j) {
+            catalan[static_cast<std::size_t>(i)] += catalan[static_cast<std::size_t>(j)] * catalan[static_cast<std::size_t>(i - 1 - j)];
+        }
+    }
+    (void)catalan[static_cast<std::size_t>(n)];
+}
