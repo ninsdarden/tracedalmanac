@@ -19,3 +19,5 @@ void solve_extended_euclid();
 void detect_emirp_number();
 void check_hankel_matrix();
 void compute_catalan_number();
+void execute_accumulator_program();
+void multiply_matrix_by_vector();

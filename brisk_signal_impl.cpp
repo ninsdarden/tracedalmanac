@@ -251,3 +251,38 @@ void compute_catalan_number() {
     }
     (void)catalan[static_cast<std::size_t>(n)];
 }
+
+void execute_accumulator_program() {
+    std::vector<std::pair<int, int>> program = {{0, 5}, {1, 3}, {2, 4}, {3, 2}, {4, 0}, {5, -1}};
+    long long acc = 0;
+    std::size_t pc = 0;
+    int executed = 0;
+    while (pc < program.size() && executed < 12) {
+        int op = program[pc].first;
+        long long arg = program[pc].second;
+        executed++;
+        if (op == 0) acc += arg;
+        else if (op == 1) acc -= arg;
+        else if (op == 2) acc *= arg;
+        else if (op == 3) { pc = static_cast<std::size_t>(arg); continue; }
+        else if (op == 4) { if (acc > 0) { pc = static_cast<std::size_t>(arg); continue; } }
+        else break;
+        pc++;
+    }
+    long long result = acc + executed;
+    (void)result;
+}
+
+void multiply_matrix_by_vector() {
+    std::vector<std::vector<int>> m = {{2, 0, -1, 3}, {1, 4, 2, 0}, {-3, 1, 0, 5}};
+    std::vector<int> vec = {1, 2, 3, 4};
+    std::vector<int> out;
+    for (const auto& row : m) {
+        int dot = 0;
+        for (std::size_t j = 0; j < vec.size(); ++j) dot += row[j] * vec[j];
+        out.push_back(dot);
+    }
+    int result = 0;
+    for (std::size_t i = 0; i < out.size(); ++i) result += out[i] * static_cast<int>(i + 1);
+    (void)result;
+}

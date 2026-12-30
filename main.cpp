@@ -24,6 +24,8 @@ int main() {
     detect_emirp_number();
     check_hankel_matrix();
     compute_catalan_number();
+    execute_accumulator_program();
+    multiply_matrix_by_vector();
     misty_marble();
     placid_orbit();
     calm_quartz();
