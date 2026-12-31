@@ -286,3 +286,39 @@ void multiply_matrix_by_vector() {
     for (std::size_t i = 0; i < out.size(); ++i) result += out[i] * static_cast<int>(i + 1);
     (void)result;
 }
+
+void count_minimum_meeting_rooms() {
+    std::vector<int> starts = {0, 5, 15, 6, 12, 20};
+    std::vector<int> ends = {30, 10, 20, 9, 18, 25};
+    for (std::size_t i = 0; i < starts.size(); ++i)
+        for (std::size_t j = i + 1; j < starts.size(); ++j) {
+            if (starts[j] < starts[i]) std::swap(starts[i], starts[j]);
+            if (ends[j] < ends[i]) std::swap(ends[i], ends[j]);
+        }
+    int rooms = 0, peak = 0;
+    std::size_t e = 0;
+    for (std::size_t s = 0; s < starts.size(); ++s) {
+        if (starts[s] < ends[e]) rooms++;
+        else e++;
+        if (rooms > peak) peak = rooms;
+    }
+    int result = peak;
+    (void)result;
+}
+
+void lis_patience_binary() {
+    std::vector<int> cards = {6, 3, 5, 10, 11, 2, 9, 14, 13, 7, 4, 8, 1};
+    std::vector<int> tails;
+    for (int card : cards) {
+        std::size_t lo = 0, hi = tails.size();
+        while (lo < hi) {
+            std::size_t mid = (lo + hi) / 2;
+            if (tails[mid] < card) lo = mid + 1;
+            else hi = mid;
+        }
+        if (lo == tails.size()) tails.push_back(card);
+        else tails[lo] = card;
+    }
+    std::size_t lis_len = tails.size();
+    (void)lis_len;
+}

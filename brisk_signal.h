@@ -21,3 +21,5 @@ void check_hankel_matrix();
 void compute_catalan_number();
 void execute_accumulator_program();
 void multiply_matrix_by_vector();
+void count_minimum_meeting_rooms();
+void lis_patience_binary();

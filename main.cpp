@@ -26,6 +26,8 @@ int main() {
     compute_catalan_number();
     execute_accumulator_program();
     multiply_matrix_by_vector();
+    count_minimum_meeting_rooms();
+    lis_patience_binary();
     misty_marble();
     placid_orbit();
     calm_quartz();
