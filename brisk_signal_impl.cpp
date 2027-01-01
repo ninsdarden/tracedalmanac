@@ -310,3 +310,27 @@ void lis_patience_binary() {
     std::size_t lis_len = tails.size();
     (void)lis_len;
 }
+
+void compute_catalan_number() {
+    int n = 15;
+    std::vector<long long> catalan(static_cast<std::size_t>(n) + 1, 0);
+    catalan[0] = 1;
+    for (int i = 1; i <= n; ++i) {
+        for (int j = 0; j < i; ++j) {
+            catalan[static_cast<std::size_t>(i)] += catalan[static_cast<std::size_t>(j)] * catalan[static_cast<std::size_t>(i - 1 - j)];
+        }
+    }
+    (void)catalan[static_cast<std::size_t>(n)];
+}
+
+void measure_additive_persistence() {
+    long long n = 99999999999LL;
+    int persistence = 0;
+    while (n >= 10) {
+        long long s = 0;
+        for (long long t = n; t > 0; t /= 10) s += t % 10;
+        n = s;
+        ++persistence;
+    }
+    (void)persistence;
+}

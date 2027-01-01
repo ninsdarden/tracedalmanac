@@ -27,6 +27,8 @@ int main() {
     multiply_matrix_by_vector();
     count_minimum_meeting_rooms();
     lis_patience_binary();
+    compute_catalan_number();
+    measure_additive_persistence();
     misty_marble();
     placid_orbit();
     calm_quartz();
