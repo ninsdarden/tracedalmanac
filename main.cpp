@@ -29,6 +29,8 @@ int main() {
     lis_patience_binary();
     compute_catalan_number();
     measure_additive_persistence();
+    product_range();
+    relative_order_sort();
     misty_marble();
     placid_orbit();
     calm_quartz();
